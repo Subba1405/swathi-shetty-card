@@ -17,7 +17,9 @@
   --poster:'Bebas Neue','Arial Narrow',Impact,sans-serif; --serif:'Cormorant Garamond',Georgia,serif; --body:'DM Sans','Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+main,footer{overflow-x:clip}
+img,svg{max-width:100%}
 body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.75 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ul{list-style:none}
@@ -64,7 +66,7 @@ nav a:hover{color:var(--maroon)}
 .burger.open::after{transform:translateY(-6px) rotate(-45deg)}
 
 /* hero */
-.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;max-width:1280px;margin:0 auto;padding:130px 40px 90px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;max-width:1280px;margin:0 auto;padding:130px 40px 90px}
 .hero::before{content:"";position:absolute;inset:0 0 0 50%;width:100vw;margin-left:-50vw;z-index:-1;
   background:radial-gradient(600px 500px at 78% 45%,rgba(229,189,108,.45),transparent 70%),radial-gradient(500px 400px at 5% 90%,rgba(122,19,39,.1),transparent 70%),var(--paper)}
 .now{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);padding:7px 18px;font:700 .72rem var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--maroon);background:rgba(255,255,255,.5)}
@@ -138,6 +140,8 @@ section.s{padding:120px 0}
 .tk .m small{font:700 .64rem var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 .tk h4{font:400 2.1rem/1 var(--poster);color:var(--maroon);margin:6px 0 8px;letter-spacing:.02em}
 .tk p{color:var(--muted);font-size:.93rem;line-height:1.5}
+.tk .yt{display:inline-block;margin-top:14px;padding:9px 18px;background:var(--maroon);color:var(--paper);font:700 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+.tk .yt:hover{background:var(--maroon2)}
 .tk .st{display:grid;place-items:center;padding:0 18px;border-left:2px dashed var(--line);background:var(--paper)}
 .tk .st b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 1.15rem var(--poster);letter-spacing:.2em;color:var(--maroon)}
 
@@ -229,6 +233,7 @@ footer{background:var(--maroon2);color:var(--gold2);padding:26px 32px;text-align
   .hero{grid-template-columns:1fr;padding:100px 24px 60px;gap:40px}
   .poster{max-width:340px;margin:0 auto}
   .poster .clap{left:-10px}.poster .stub{right:-8px}
+  .poster .glow{inset:-6%}
   .about,.duo,.cast .body{grid-template-columns:1fr;gap:44px}
   .about .film{margin:0 auto;width:100%;max-width:340px}
   .cast .film{max-width:300px;margin:0 auto;width:100%}
@@ -249,10 +254,58 @@ footer{background:var(--maroon2);color:var(--gold2);padding:26px 32px;text-align
   .stats strong{font-size:2.4rem}
   .meta{gap:24px}
 }
+@media (max-width:420px){
+  .btns .btn{flex:1 1 100%;text-align:center}
+  .tk .m{padding:22px 14px 22px 24px}
+  .tk h4{font-size:1.8rem}
+  .tk .st{padding:0 12px}
+  .feature{padding:18px}
+  .hero{padding-left:18px;padding-right:18px}
+  .wrap{padding:0 18px}
+  .meta{gap:18px}
+  .meta b{font-size:2rem}
+}
+@media (min-width:1700px){
+  .wrap{max-width:1360px}
+  .hero{max-width:1480px}
+  .bar{max-width:1480px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reel div,.poster .stub,.now i{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
+}
+/* ===== Films section upgrade: full poster + tidy tickets ===== */
+
+/* 1. Gauji Gamat poster: show the WHOLE poster, no cropping */
+.feature{grid-template-columns:minmax(250px,.75fr) 1.25fr;position:relative;overflow:hidden;gap:56px}
+.feature>*{position:relative;z-index:1}
+.feature::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(229,189,108,.5),transparent 70%);pointer-events:none}
+.feature::after{content:"NOW SHOWING";position:absolute;top:26px;right:-52px;z-index:2;transform:rotate(35deg);background:var(--maroon);color:var(--gold2);font:700 .62rem var(--body);letter-spacing:.26em;padding:7px 58px;box-shadow:0 6px 16px rgba(79,11,25,.3)}
+.feature .film{padding:34px 14px;transform:rotate(-1.5deg);transition:transform .45s,box-shadow .45s;max-width:400px;justify-self:center;width:100%}
+.feature:hover .film{transform:rotate(0) scale(1.02);box-shadow:0 30px 60px rgba(79,11,25,.38)}
+.feature .film .ph{aspect-ratio:auto;min-height:380px;background:var(--reel)}
+.feature .film .ph:has(img){min-height:0}
+.feature .film .ph:has(img)::before{display:none}
+.feature .film .ph img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+.feature h3::after{content:"";display:block;width:90px;height:3px;margin-top:14px;background:linear-gradient(90deg,var(--gold),transparent)}
+.feature .chips span{transition:transform .25s,background .25s,color .25s}
+.feature .chips span:hover{transform:translateY(-3px);background:var(--gold2);color:var(--maroon2)}
+
+
+@media (max-width:1000px){
+  .tk:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr;gap:30px}
+  .feature::after{display:none}
+  .feature .film{max-width:320px}
+}
+@media (max-width:640px){
+  .tk:last-child:nth-child(odd){grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .feature .film,.tk .yt{transition:none}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -324,7 +377,7 @@ footer{background:var(--maroon2);color:var(--gold2);padding:26px 32px;text-align
     <h2>Films <em>&amp; music videos</em></h2>
     <p class="lead">The roles and releases so far.</p>
     <div class="feature rv">
-      <div class="film"><div class="ph" data-n="12" data-alt="Gauji Gamat"></div></div>
+      <div class="film"><div class="ph" data-n="gauji-gamat" data-fb="12" data-alt="Gauji Gamat"></div></div>
       <div>
         <p class="tag">Released · April 2023</p>
         <h3>Gauji Gamat</h3>
@@ -334,8 +387,8 @@ footer{background:var(--maroon2);color:var(--gold2);padding:26px 32px;text-align
     </div>
     <div class="tickets">
       <article class="tk rv"><div class="m"><small>Coming soon</small><h4>Vikram Bethal</h4><p>Upcoming Kannada film.</p></div><div class="st"><b>ADMIT ONE</b></div></article>
-      <article class="tk rv"><div class="m"><small>Music video</small><h4>Saddilla Meravanige</h4><p>Featured in the music video.</p></div><div class="st"><b>VIDEO</b></div></article>
-      <article class="tk rv"><div class="m"><small>Music video</small><h4>Jigga</h4><p>Featured in the music video.</p></div><div class="st"><b>VIDEO</b></div></article>
+      <article class="tk rv"><div class="m"><small>Music video</small><h4>Saddilla Meravanige</h4><p>Featured in the music video.</p><a class="yt" data-v="saddilla" data-q="Saddilla Meravanige Swathi Shetty" href="#" target="_blank" rel="noopener">&#9654; Watch on YouTube</a></div><div class="st"><b>VIDEO</b></div></article>
+      <article class="tk rv"><div class="m"><small>Music video</small><h4>Jigga</h4><p>Featured in the music video.</p><a class="yt" data-v="jigga" data-q="Jigga music video Swathi Shetty" href="#" target="_blank" rel="noopener">&#9654; Watch on YouTube</a></div><div class="st"><b>VIDEO</b></div></article>
     </div>
   </div>
 </section>
@@ -424,8 +477,8 @@ footer{background:var(--maroon2);color:var(--gold2);padding:26px 32px;text-align
   <div class="rv">
     <p class="tag c">Contact</p>
     <h2>Ready for the <em>next scene?</em></h2>
-    <a class="mail" href="mailto:swathi.shetty@example.com">swathi.shetty@example.com</a>
-    <a class="btn main" href="mailto:swathi.shetty@example.com">Send an email</a>
+    <!-- <a class="mail" href="mailto:swathi.shetty@example.com">swathi.shetty@example.com</a>
+    <a class="btn main" href="mailto:swathi.shetty@example.com">Send an email</a> -->
     <div class="soc">
       <a href="https://www.instagram.com/theswathishetty?jplx=MTZ6bTh0dzJxMGozZQ==">Instagram</a>
       <a href="https://wa.me/910000000000">WhatsApp</a>
@@ -459,13 +512,15 @@ function find(n){
       var im=new Image();
       im.onload=function(){done(im.src)};
       im.onerror=function(){i++;t()};
-      im.src='images/img-'+n+'.'+EXT[i];
+      im.src='images/'+(/^\d+$/.test(n)?'img-'+n:n)+'.'+EXT[i];
     })();
   });
   return cache[n];
 }
 function fill(el){
   find(el.dataset.n).then(function(src){
+    return src||(el.dataset.fb?find(el.dataset.fb):null);
+  }).then(function(src){
     if(!src)return;
     var im=document.createElement('img');
     im.src=src;im.alt=el.dataset.alt||'';im.decoding='async';
@@ -518,6 +573,14 @@ document.addEventListener('keydown',function(e){
 var tx=0;
 lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+
+/* ===== YOUTUBE LINKS =====
+   Paste the exact YouTube link of each song between the quotes.
+   While empty, the button opens a YouTube search for the song. */
+var VIDEOS={saddilla:'',jigga:''};
+document.querySelectorAll('.yt').forEach(function(a){
+  a.href=VIDEOS[a.dataset.v]||'https://www.youtube.com/results?search_query='+encodeURIComponent(a.dataset.q);
+});
 
 var hd=document.getElementById('hd'),nav=document.getElementById('nav'),bg=document.getElementById('burger');
 function sc(){hd.classList.toggle('solid',scrollY>60)}
